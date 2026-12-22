@@ -46,6 +46,8 @@
   "buildDate": "बिल्ड की तारीख (UTC)",
   "commitLabel": "Git कमिट",
   "buildNotRecorded": "इस बिल्ड के लिए दर्ज नहीं है",
+  "privacyPolicyLink": "गोपनीयता नीति",
+  "supportLink": "सहायता",
   "rulesLink": "नियम पढ़ें",
   "repositoryLink": "स्रोत रिपॉज़िटरी",
   "close": "बंद करें",

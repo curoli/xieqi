@@ -46,6 +46,8 @@
   "buildDate": "Derleme tarihi (UTC)",
   "commitLabel": "Git commit kimliği",
   "buildNotRecorded": "Bu derleme için kaydedilmedi",
+  "privacyPolicyLink": "Gizlilik politikası",
+  "supportLink": "Destek",
   "rulesLink": "Kuralları oku",
   "repositoryLink": "Kaynak kod deposu",
   "close": "Kapat",

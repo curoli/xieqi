@@ -46,6 +46,8 @@
   "buildDate": "Data de compilação (UTC)",
   "commitLabel": "Commit Git",
   "buildNotRecorded": "Não registado nesta compilação",
+  "privacyPolicyLink": "Política de privacidade",
+  "supportLink": "Apoio",
   "rulesLink": "Ler as regras",
   "repositoryLink": "Repositório do código",
   "close": "Fechar",

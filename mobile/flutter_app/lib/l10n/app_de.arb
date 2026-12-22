@@ -46,6 +46,8 @@
   "buildDate": "Build-Datum (UTC)",
   "commitLabel": "Git-Commit",
   "buildNotRecorded": "Für diesen Build nicht erfasst",
+  "privacyPolicyLink": "Datenschutzerklärung",
+  "supportLink": "Support",
   "rulesLink": "Spielregeln lesen",
   "repositoryLink": "Quellcode-Repository",
   "close": "Schließen",

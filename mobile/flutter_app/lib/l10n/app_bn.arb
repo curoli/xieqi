@@ -46,6 +46,8 @@
   "buildDate": "বিল্ডের তারিখ (UTC)",
   "commitLabel": "Git কমিট",
   "buildNotRecorded": "এই বিল্ডে নথিভুক্ত নেই",
+  "privacyPolicyLink": "গোপনীয়তা নীতি",
+  "supportLink": "সহায়তা",
   "rulesLink": "নিয়ম পড়ুন",
   "repositoryLink": "সোর্স রিপোজিটরি",
   "close": "বন্ধ করুন",

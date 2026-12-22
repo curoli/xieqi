@@ -180,6 +180,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get buildNotRecorded => 'Не указано для этой сборки';
 
   @override
+  String get privacyPolicyLink => 'Политика конфиденциальности';
+
+  @override
+  String get supportLink => 'Поддержка';
+
+  @override
   String get rulesLink => 'Читать правила';
 
   @override

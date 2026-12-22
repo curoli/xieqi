@@ -46,6 +46,8 @@
   "buildDate": "构建日期（UTC）",
   "commitLabel": "Git 提交",
   "buildNotRecorded": "此构建未记录",
+  "privacyPolicyLink": "隐私政策",
+  "supportLink": "支持",
   "rulesLink": "阅读规则",
   "repositoryLink": "源代码仓库",
   "close": "关闭",

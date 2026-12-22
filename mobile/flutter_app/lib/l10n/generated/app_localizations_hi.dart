@@ -177,6 +177,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get buildNotRecorded => 'इस बिल्ड के लिए दर्ज नहीं है';
 
   @override
+  String get privacyPolicyLink => 'गोपनीयता नीति';
+
+  @override
+  String get supportLink => 'सहायता';
+
+  @override
   String get rulesLink => 'नियम पढ़ें';
 
   @override

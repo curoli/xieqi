@@ -46,6 +46,8 @@
   "buildDate": "Tanggal build (UTC)",
   "commitLabel": "Commit Git",
   "buildNotRecorded": "Tidak dicatat untuk build ini",
+  "privacyPolicyLink": "Kebijakan privasi",
+  "supportLink": "Dukungan",
   "rulesLink": "Baca aturan",
   "repositoryLink": "Repositori kode sumber",
   "close": "Tutup",

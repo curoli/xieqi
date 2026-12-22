@@ -108,6 +108,8 @@
   "buildDate": "Build date (UTC)",
   "commitLabel": "Git commit",
   "buildNotRecorded": "Not recorded for this build",
+  "privacyPolicyLink": "Privacy policy",
+  "supportLink": "Support",
   "rulesLink": "Read the rules",
   "repositoryLink": "Source repository",
   "close": "Close",

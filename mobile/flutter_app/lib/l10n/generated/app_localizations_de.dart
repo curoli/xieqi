@@ -179,6 +179,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get buildNotRecorded => 'Für diesen Build nicht erfasst';
 
   @override
+  String get privacyPolicyLink => 'Datenschutzerklärung';
+
+  @override
+  String get supportLink => 'Support';
+
+  @override
   String get rulesLink => 'Spielregeln lesen';
 
   @override

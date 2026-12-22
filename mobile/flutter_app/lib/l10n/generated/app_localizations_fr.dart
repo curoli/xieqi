@@ -179,6 +179,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get buildNotRecorded => 'Non renseigné pour cette compilation';
 
   @override
+  String get privacyPolicyLink => 'Politique de confidentialité';
+
+  @override
+  String get supportLink => 'Assistance';
+
+  @override
   String get rulesLink => 'Lire les règles';
 
   @override

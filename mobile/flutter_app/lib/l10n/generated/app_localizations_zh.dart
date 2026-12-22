@@ -168,6 +168,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get buildNotRecorded => '此构建未记录';
 
   @override
+  String get privacyPolicyLink => '隐私政策';
+
+  @override
+  String get supportLink => '支持';
+
+  @override
   String get rulesLink => '阅读规则';
 
   @override

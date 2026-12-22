@@ -175,6 +175,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get buildNotRecorded => 'اس بلڈ کے لیے درج نہیں';
 
   @override
+  String get privacyPolicyLink => 'رازداری کی پالیسی';
+
+  @override
+  String get supportLink => 'معاونت';
+
+  @override
   String get rulesLink => 'قواعد پڑھیں';
 
   @override

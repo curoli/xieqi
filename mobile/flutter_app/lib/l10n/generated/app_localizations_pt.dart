@@ -179,6 +179,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get buildNotRecorded => 'Não registado nesta compilação';
 
   @override
+  String get privacyPolicyLink => 'Política de privacidade';
+
+  @override
+  String get supportLink => 'Apoio';
+
+  @override
   String get rulesLink => 'Ler as regras';
 
   @override

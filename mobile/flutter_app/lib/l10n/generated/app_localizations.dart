@@ -402,6 +402,18 @@ abstract class AppLocalizations {
   /// **'Not recorded for this build'**
   String get buildNotRecorded;
 
+  /// No description provided for @privacyPolicyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyLink;
+
+  /// No description provided for @supportLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get supportLink;
+
   /// No description provided for @rulesLink.
   ///
   /// In en, this message translates to:

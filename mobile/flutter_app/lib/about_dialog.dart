@@ -28,6 +28,7 @@ class _XieqiAboutDialogState extends State<XieqiAboutDialog> {
   final _scrollController = ScrollController();
   bool _moreBelow = false;
   Uri? _failedLink;
+  final _failedLinkKey = GlobalKey();
   int _linkEpoch = 0;
 
   @override
@@ -56,7 +57,15 @@ class _XieqiAboutDialogState extends State<XieqiAboutDialog> {
     } catch (_) {
       // Keep the URL available to copy if the platform cannot open a browser.
     }
-    if (mounted && epoch == _linkEpoch) setState(() => _failedLink = uri);
+    if (!mounted || epoch != _linkEpoch) return;
+    setState(() => _failedLink = uri);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || epoch != _linkEpoch) return;
+      final failureContext = _failedLinkKey.currentContext;
+      if (failureContext != null) {
+        Scrollable.ensureVisible(failureContext);
+      }
+    });
   }
 
   @override
@@ -67,6 +76,14 @@ class _XieqiAboutDialogState extends State<XieqiAboutDialog> {
     final rules = Uri.https(
       'github.com',
       '/curoli/xieqi/blob/main/docs/rules/xieqi-${language.code}.md',
+    );
+    final privacyPolicy = Uri.https(
+      'fiverays.ai',
+      '/${language.code}/privacy/offline-apps.html',
+    );
+    final support = Uri.https(
+      'fiverays.ai',
+      '/${language.code}/projects/xieqi.html',
     );
     return AlertDialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -120,6 +137,26 @@ class _XieqiAboutDialogState extends State<XieqiAboutDialog> {
                           ),
                           const SizedBox(height: 12),
                         ],
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton(
+                            key: const Key('about-privacy'),
+                            onPressed: () => _open(privacyPolicy),
+                            child: Text(
+                              l.privacyPolicyLink,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton(
+                            key: const Key('about-support'),
+                            onPressed: () => _open(support),
+                            child: Text(l.supportLink),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
                         Text(l.pronunciation),
                         const SizedBox(height: 12),
                         Text(
@@ -160,6 +197,7 @@ class _XieqiAboutDialogState extends State<XieqiAboutDialog> {
                           ),
                           SelectableText(
                             _failedLink.toString(),
+                            key: _failedLinkKey,
                             textDirection: TextDirection.ltr,
                           ),
                         ],

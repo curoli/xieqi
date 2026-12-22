@@ -172,6 +172,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get buildNotRecorded => 'Tidak dicatat untuk build ini';
 
   @override
+  String get privacyPolicyLink => 'Kebijakan privasi';
+
+  @override
+  String get supportLink => 'Dukungan';
+
+  @override
   String get rulesLink => 'Baca aturan';
 
   @override

@@ -168,6 +168,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get buildNotRecorded => 'このビルドには記録がありません';
 
   @override
+  String get privacyPolicyLink => 'プライバシーポリシー';
+
+  @override
+  String get supportLink => 'サポート';
+
+  @override
   String get rulesLink => 'ルールを読む';
 
   @override

@@ -46,6 +46,8 @@
   "buildDate": "ビルド日時（UTC）",
   "commitLabel": "Gitコミット",
   "buildNotRecorded": "このビルドには記録がありません",
+  "privacyPolicyLink": "プライバシーポリシー",
+  "supportLink": "サポート",
   "rulesLink": "ルールを読む",
   "repositoryLink": "ソースコード",
   "close": "閉じる",

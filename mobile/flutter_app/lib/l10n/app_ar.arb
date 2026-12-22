@@ -46,6 +46,8 @@
   "buildDate": "تاريخ البناء (UTC)",
   "commitLabel": "معرّف إيداع Git",
   "buildNotRecorded": "غير مسجّل لهذا البناء",
+  "privacyPolicyLink": "سياسة الخصوصية",
+  "supportLink": "الدعم",
   "rulesLink": "قراءة القواعد",
   "repositoryLink": "مستودع الشفرة المصدرية",
   "close": "إغلاق",

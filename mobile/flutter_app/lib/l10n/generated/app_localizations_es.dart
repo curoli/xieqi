@@ -160,7 +160,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutTitle => 'Acerca de Xieqi';
 
   @override
-  String get pronunciation => 'Se pronuncia aproximadamente «shie chi» (Xiéqí).';
+  String get pronunciation =>
+      'Se pronuncia aproximadamente «shie chi» (Xiéqí).';
 
   @override
   String get slogan =>
@@ -177,6 +178,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get buildNotRecorded => 'No registrado en esta compilación';
+
+  @override
+  String get privacyPolicyLink => 'Política de privacidad';
+
+  @override
+  String get supportLink => 'Soporte';
 
   @override
   String get rulesLink => 'Leer las reglas';

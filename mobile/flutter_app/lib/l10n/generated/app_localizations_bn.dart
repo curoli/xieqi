@@ -170,6 +170,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get buildNotRecorded => 'এই বিল্ডে নথিভুক্ত নেই';
 
   @override
+  String get privacyPolicyLink => 'গোপনীয়তা নীতি';
+
+  @override
+  String get supportLink => 'সহায়তা';
+
+  @override
   String get rulesLink => 'নিয়ম পড়ুন';
 
   @override

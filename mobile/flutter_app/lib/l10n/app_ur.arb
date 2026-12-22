@@ -46,6 +46,8 @@
   "buildDate": "بلڈ کی تاریخ (UTC)",
   "commitLabel": "Git کمیٹ",
   "buildNotRecorded": "اس بلڈ کے لیے درج نہیں",
+  "privacyPolicyLink": "رازداری کی پالیسی",
+  "supportLink": "معاونت",
   "rulesLink": "قواعد پڑھیں",
   "repositoryLink": "سورس ریپوزٹری",
   "close": "بند کریں",

@@ -179,6 +179,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get buildNotRecorded => 'غير مسجّل لهذا البناء';
 
   @override
+  String get privacyPolicyLink => 'سياسة الخصوصية';
+
+  @override
+  String get supportLink => 'الدعم';
+
+  @override
   String get rulesLink => 'قراءة القواعد';
 
   @override

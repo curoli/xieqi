@@ -46,6 +46,8 @@
   "buildDate": "Дата сборки (UTC)",
   "commitLabel": "Коммит Git",
   "buildNotRecorded": "Не указано для этой сборки",
+  "privacyPolicyLink": "Политика конфиденциальности",
+  "supportLink": "Поддержка",
   "rulesLink": "Читать правила",
   "repositoryLink": "Репозиторий кода",
   "close": "Закрыть",

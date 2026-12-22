@@ -66,6 +66,14 @@ void main() {
           );
           expect(find.text(l.rulesLink), findsOneWidget);
           expect(find.text(l.repositoryLink), findsOneWidget);
+          expect(find.text(l.privacyPolicyLink), findsOneWidget);
+          expect(find.text(l.supportLink), findsOneWidget);
+          for (final key in ['about-privacy', 'about-support']) {
+            final link = find.byKey(Key(key));
+            await tester.ensureVisible(link);
+            await tester.pumpAndSettle();
+            expect(link.hitTestable(), findsOneWidget);
+          }
           await tester.tap(find.byTooltip(l.close));
           await tester.pumpAndSettle();
           expect(service.calls, isEmpty);
@@ -121,6 +129,15 @@ void main() {
           for (final key in ['about-rules', 'about-repository']) {
             expect(find.byKey(Key(key)).hitTestable(), findsOneWidget);
           }
+          for (final key in ['about-privacy', 'about-support']) {
+            final link = find.byKey(Key(key));
+            await tester.ensureVisible(link);
+            await tester.pumpAndSettle();
+            expect(link.hitTestable(), findsOneWidget);
+            expect(tester.takeException(), isNull);
+          }
+          controller.jumpTo(0);
+          await tester.pumpAndSettle();
           final before = controller.offset;
           await tester.tap(find.byKey(const Key('about-more-below')));
           await tester.pumpAndSettle();
@@ -149,7 +166,7 @@ void main() {
   );
 
   testWidgets(
-    'About shows recorded metadata and opens the selected language rules and repository',
+    'About shows recorded metadata and opens the selected-language links',
     (tester) async {
       for (final language in AppLanguage.values) {
         final opened = <Uri>[];
@@ -179,12 +196,19 @@ void main() {
         expect(commit.data, recordedBuild.commit);
         expect(date.textDirection, TextDirection.ltr);
         expect(commit.textDirection, TextDirection.ltr);
-        for (final key in ['about-rules', 'about-repository']) {
+        for (final key in [
+          'about-privacy',
+          'about-support',
+          'about-rules',
+          'about-repository',
+        ]) {
           await tester.ensureVisible(find.byKey(Key(key)));
           await tester.tap(find.byKey(Key(key)));
           await tester.pumpAndSettle();
         }
         expect(opened.map((uri) => uri.toString()), [
+          'https://fiverays.ai/${language.code}/privacy/offline-apps.html',
+          'https://fiverays.ai/${language.code}/projects/xieqi.html',
           'https://github.com/curoli/xieqi/blob/main/docs/rules/xieqi-${language.code}.md',
           'https://github.com/curoli/xieqi',
         ]);
@@ -240,6 +264,54 @@ void main() {
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      }
+    },
+  );
+
+  testWidgets(
+    'privacy and support failures expose the localized copyable URL',
+    (tester) async {
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.binding.setSurfaceSize(const Size(568, 320));
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      for (final language in AppLanguage.values) {
+        final l = lookupAppLocalizations(Locale(language.code));
+        await tester.pumpWidget(
+          XieqiApp(
+            createService: () async => FakeService(),
+            store: LanguageStore()..code = language.code,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await openTestDialog(
+          tester,
+          openLink: (uri) async {
+            if (uri.path.endsWith('xieqi.html')) {
+              throw StateError('No browser');
+            }
+            return false;
+          },
+        );
+        for (final (key, path) in [
+          ('about-privacy', 'privacy/offline-apps.html'),
+          ('about-support', 'projects/xieqi.html'),
+        ]) {
+          final button = find.byKey(Key(key));
+          await tester.ensureVisible(button);
+          await tester.pumpAndSettle();
+          await tester.tap(button);
+          await tester.pumpAndSettle();
+          final url = 'https://fiverays.ai/${language.code}/$path';
+          expect(find.text(l.openLinkError), findsOneWidget);
+          final address = find.byWidgetPredicate(
+            (widget) => widget is SelectableText && widget.data == url,
+          );
+          expect(address, findsOneWidget);
+          expect(address.hitTestable(), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: language.code);
+        }
         await tester.pumpWidget(const SizedBox());
       }
     },

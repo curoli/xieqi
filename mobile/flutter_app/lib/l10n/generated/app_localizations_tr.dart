@@ -171,6 +171,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get buildNotRecorded => 'Bu derleme için kaydedilmedi';
 
   @override
+  String get privacyPolicyLink => 'Gizlilik politikası';
+
+  @override
+  String get supportLink => 'Destek';
+
+  @override
   String get rulesLink => 'Kuralları oku';
 
   @override

@@ -12,3 +12,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+
+  # Review Flutter Rust Bridge updates together with the Rust crate.
+  - package-ecosystem: pub
+    directory: /mobile/flutter_app
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3

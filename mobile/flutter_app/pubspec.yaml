@@ -10,7 +10,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.3
-  cupertino_ui: ^1.1.6
+  cupertino_ui: ^1.1.8
   flutter_rust_bridge: 2.13.0
   material_ui: ^1.1.0
   flutter_svg: ^2.2.0

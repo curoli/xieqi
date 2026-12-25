@@ -1,0 +1,9 @@
+Xieqi Python distributions use the BSD-3-Clause license for project code.
+
+The third-party license texts in this directory are copied verbatim from the
+versions resolved in Cargo.lock, including build dependencies and
+platform-conditional dependencies. Individual upstream licenses govern their
+respective components; these notices do not change the license of Xieqi.
+The bundled Rust runtime notices are from the pinned Rust 1.100.0 toolchain.
+When the Python dependency graph or pinned toolchain changes, refresh the
+corresponding notices from their authoritative distributions before release.

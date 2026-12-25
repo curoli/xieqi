@@ -118,14 +118,14 @@ For more details, see [crates/xieqi-cli/README.md](crates/xieqi-cli/README.md) a
 
 ## Releasing
 
-Explicit release workflows publish from a verified commit on `main` for:
+Releases come from a verified commit on `main` for:
 
 - `xieqi-core`, `xieqi-engine`, and `xieqi-render` on `crates.io`
 - `xieqi-python` on PyPI
 
 Before the first release, configure:
 
-- a GitHub Actions secret `CARGO_REGISTRY_TOKEN` for `crates.io`
+- local Cargo authorization for `crates.io` (the Rust workflow is build-only)
 - a PyPI Trusted Publisher for `xieqi-python` and the `pypi` GitHub environment
 
 Release details are collected in [RELEASING.md](RELEASING.md), and user-facing

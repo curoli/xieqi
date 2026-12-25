@@ -64,6 +64,10 @@ jobs:
         run: python -m pip install 'maturin==1.16.0'
       - name: Build source distribution
         run: maturin sdist --manifest-path crates/xieqi-python/Cargo.toml --out dist
+      - name: Rebuild and test source archive
+        run: |
+          python -m pip install --no-deps --no-build-isolation dist/*.tar.gz
+          python -m unittest discover -s crates/xieqi-python/tests
       - name: Upload distributions
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -71,10 +75,31 @@ jobs:
           path: dist/*.tar.gz
           if-no-files-found: error
 
+  validate:
+    name: Verify the complete distribution set
+    needs: [wheels, sdist]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: python-package-*
+          merge-multiple: true
+          path: dist/
+      - name: Validate artifact names, platforms and metadata
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: python .github/scripts/validate-python-dist.py dist "$RELEASE_VERSION"
+
   publish:
     if: inputs.publish && github.ref == 'refs/heads/main'
     name: Publish to PyPI
-    needs: [security, wheels, sdist]
+    needs: [security, validate]
     runs-on: ubuntu-latest
     environment:
       name: pypi

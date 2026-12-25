@@ -14,8 +14,8 @@ This repository publishes:
 
 Configure GitHub before the first release:
 
-- add the repository secret `CARGO_REGISTRY_TOKEN`
-- create the GitHub Actions environment `crates-io`, restricted to branch `main`
+- configure local Cargo authorization for the maintainer; the Rust verification
+  workflow does not use or require any publishing secret
 - create the GitHub Actions environment `pypi`, restricted to branch `main`
 - configure PyPI Trusted Publishing for the `pypi` environment
 
@@ -70,19 +70,18 @@ This order matters because `xieqi-engine` and `xieqi-render` depend on
 ## Cutting a release
 
 Both workflows are dispatched manually; pushing a tag or merging a PR does not
-publish packages. First run each workflow with `publish=false`, supplying the
-exact intended version and the full tested Git commit SHA. On main, repeat the
-verified runs with `publish=true` only when the exact commit is approved for
-publication. Both workflows require that publication targets the current main
-commit; the Publish jobs also require their protected environments. The Python
-workflow builds all 30 platform/interpreter combinations and the source
-archive before Trusted Publishing, without exposing publishing credentials to
-build/test steps.
+publish packages. Supply the intended version and full tested commit SHA for
+both workflows. The Rust workflow is always build-only. Run the Python workflow
+with `publish=false` for verification, then repeat from main with `publish=true`
+only after the exact main commit is approved for publication. The Python
+Publish job requires the protected main-only environment. All 30
+platform/interpreter combinations and the rebuilt source archive must pass
+before Trusted Publishing, without exposing credentials to build/test steps.
 
 For Rust, Cargo 1.100 supports packaging and publishing all three crates
-with one command and respects the dependency order. A maintainer can instead
-publish explicitly using existing local Cargo authorization after a clean dry
-run on the approved main commit:
+with one command and respects dependency order. The authorized maintainer
+checks out the approved current main commit in a clean checkout and publishes
+explicitly with local Cargo authorization after a clean dry run:
 
 ```bash
 cargo publish --locked --dry-run -p xieqi-core -p xieqi-engine -p xieqi-render

@@ -11,10 +11,6 @@ on:
         description: 'Full tested commit SHA'
         required: true
         type: string
-      publish:
-        description: 'Publish from main (unchecked = build-only dry run)'
-        default: false
-        type: boolean
 
 permissions:
   contents: read
@@ -31,7 +27,7 @@ jobs:
         env:
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_COMMIT: ${{ inputs.commit }}
-          PUBLISH_REQUEST: ${{ inputs.publish }}
+          PUBLISH_REQUEST: 'false'
         run: .github/scripts/verify-release.sh
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable action
         with:
@@ -48,27 +44,5 @@ jobs:
     needs: verify
     uses: ./.github/workflows/security.yml
 
-  publish:
-    if: inputs.publish && github.ref == 'refs/heads/main'
-    needs: [verify, security]
-    name: Publish xieqi-core, xieqi-engine, xieqi-render
-    runs-on: ubuntu-latest
-    environment:
-      name: crates-io
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Verify publication source again
-        env:
-          RELEASE_VERSION: ${{ inputs.version }}
-          RELEASE_COMMIT: ${{ inputs.commit }}
-          PUBLISH_REQUEST: 'true'
-        run: .github/scripts/verify-release.sh
-      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable action
-        with:
-          toolchain: '1.100.0'
-      - name: Publish in dependency order
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-        run: cargo publish --locked -p xieqi-core -p xieqi-engine -p xieqi-render
+  # Publication is deliberately not a CI job. An authorized maintainer uses
+  # the verified main commit and their local Cargo credentials after the dry run.

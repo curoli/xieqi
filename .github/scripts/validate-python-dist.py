@@ -3,6 +3,7 @@
 import email.parser
 import pathlib
 import re
+import shutil
 import sys
 import tarfile
 import zipfile
@@ -42,12 +43,12 @@ def platform_for(tag):
     # contain multiple compatible platform tags separated by dots.
     tags = tag.split(".")
     for suffix, platform in [("x86_64", "linux-x64"), ("aarch64", "linux-arm64")]:
-        if f"manylinux_2_28_{suffix}" in tags and all(t.endswith("_" + suffix) for t in tags):
+        if f"manylinux_2_28_{suffix}" in tags and all(re.fullmatch(r"manylinux_2_\d+_" + suffix, t) for t in tags):
             return platform
     raise ValueError(f"Unexpected wheel platform: {tag}")
 
 
-def validate(directory, version):
+def validate(directory, version, output):
     actual = set()
     license_dir = pathlib.Path(__file__).resolve().parents[2] / "crates/xieqi-python"
     expected_licenses = {
@@ -55,11 +56,25 @@ def validate(directory, version):
         for p in (license_dir / "third_party_licenses").rglob("*") if p.is_file()
     }
     expected_licenses["LICENSE"] = (license_dir / "LICENSE").read_bytes()
-    archives = sorted(directory.iterdir())
-    require(len(archives) == 31, f"Expected 31 distribution files, got {len(archives)}")
+    # The download action extracts each artifact into its own directory. Do
+    # not merge the downloads until duplicate filenames and contents have
+    # been checked. The publisher consumes only the immutable validated bundle.
+    artifacts = sorted(directory.iterdir())
+    require(len(artifacts) == 31, f"Expected 31 artifact directories, got {len(artifacts)}")
+    archives = []
+    filenames = set()
+    for artifact in artifacts:
+        require(artifact.name.startswith("python-package-") and artifact.is_dir() and not artifact.is_symlink(), "Unexpected artifact")
+        children = list(artifact.iterdir())
+        require(len(children) == 1 and children[0].is_file() and not children[0].is_symlink(), "Unexpected artifact contents")
+        path = children[0]
+        require(path.name not in filenames, "Duplicate distribution filename")
+        filenames.add(path.name)
+        archives.append(path)
     prefix = f"xieqi_python-{version}"
-    source = directory / f"{prefix}.tar.gz"
-    require(source.is_file(), "Missing source archive")
+    sources = [p for p in archives if p.name == f"{prefix}.tar.gz"]
+    require(len(sources) == 1, "Missing source archive")
+    source = sources[0]
     with tarfile.open(source, "r:gz") as archive:
         members = archive.getmembers()
         require(all(safe_name(m.name) and (m.isfile() or m.isdir()) for m in members), "Unsafe source member")
@@ -87,15 +102,20 @@ def validate(directory, version):
             info = email.parser.BytesParser().parsebytes(wheel.read(f"{dist}/WHEEL"))
             require(info.get("Root-Is-Purelib", "").lower() == "false", "Unexpected pure-Python wheel")
             tags = set(info.get_all("Tag", []))
-            require(tags and all(f"{py}-{abi}-{tag}" in tags for tag in platform_tag.split(".")), "Wheel metadata tag mismatch")
+            require(tags == {f"{py}-{abi}-{tag}" for tag in platform_tag.split(".")}, "Wheel metadata tag mismatch")
             require(set(meta.get_all("License-File", [])) == set(expected_licenses), "Wheel license list mismatch")
             for name, contents in expected_licenses.items():
                 require(safe_name(name) and f"{dist}/licenses/{name}" in names, "Missing wheel license file")
                 require(wheel.read(f"{dist}/licenses/{name}") == contents, "Wheel license contents changed")
         actual.add(pair)
     require(actual == EXPECTED, f"Incomplete wheel set: {EXPECTED - actual}")
+    # Only the output bundle is passed on to the publishing job. The upload
+    # action returns its immutable ID; there is no second wildcard selection.
+    output.mkdir()
+    for path in archives:
+        shutil.copyfile(path, output / path.name)
     print("Validated 30 interpreter/platform wheels and one source archive")
 
 
 if __name__ == "__main__":
-    validate(pathlib.Path(sys.argv[1]), sys.argv[2])
+    validate(pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3]))

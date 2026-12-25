@@ -1,0 +1,3 @@
+# License and notice files are distributed verbatim on every build platform.
+LICENSE -text
+crates/xieqi-python/third_party_licenses/** -text

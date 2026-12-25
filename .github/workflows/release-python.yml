@@ -48,6 +48,10 @@ jobs:
     name: Build source distribution
     needs: verify
     runs-on: ubuntu-latest
+    # Packaging needs only the already-installed pinned compiler; do not
+    # auto-install rustfmt/clippy via rust-toolchain.toml on hosted runners.
+    env:
+      RUSTUP_TOOLCHAIN: '1.100.0'
     permissions:
       contents: read
     steps:

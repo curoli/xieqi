@@ -50,6 +50,20 @@ Versioning.
 - Mobile API, widget, native bridge, and on-device smoke tests, plus setup docs
   and Flutter CI.
 
+## [0.1.3] - 2026-12-25
+
+### Changed
+
+- Publish the Rust libraries and Python bindings under the Xieqi name for the
+  first time: `xieqi-core`, `xieqi-engine`, `xieqi-render`, and `xieqi-python`.
+  The existing Sanqi releases remain unchanged.
+- Include optional seeded root move ordering in the engine, alongside the
+  existing deterministic default search.
+- Correct package metadata to match the repository's existing BSD-3-Clause
+  license and include license texts in the published archives.
+- Require explicit release publication from a verified main commit, separately
+  from build-only verification runs.
+
 ## [0.1.2] - 2026-11-14
 
 ### Changed
